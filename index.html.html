@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oraly">
+<meta name="theme-color" content="#00897B">
+<!-- Manifest removed — standalone HTML app -->
+
+<!-- Offline-safe async font loading -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<title>Oraly — Dentist Empanelment Form</title>
+<style>
+  :root {
+    --teal: #00897B;
+    --teal-dark: #00695C;
+    --teal-light: #E0F2F1;
+    --teal-mid: #4DB6AC;
+    --teal-glow: rgba(0,137,123,0.15);
+    --accent: #FF6F00;
+    --accent-light: #FFF3E0;
+    --bg: #F0F4F3;
+    --card: #FFFFFF;
+    --text: #1A2E2A;
+    --text-mid: #455A50;
+    --text-light: #78909C;
+    --border: #D4E5E1;
+    --border-focus: #00897B;
+    --danger: #D32F2F;
+    --danger-light: #FFEBEE;
+    --success: #2E7D32;
+    --success-light: #E8F5E9;
+    --warning: #E65100;
+    --warning-light: #FFF3E0;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,137,123,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font: 'Noto Sans Devanagari', 'Nirmala UI', 'Lohit Devanagari', 'Noto Sans', 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+    --transition: 0.18s cubic-bezier(.4,0,.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 90px;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    padding: 18px 18px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,105,92,0.3);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .header-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    font-family: var(--font-latin);
+    line-height: 1;
+  }
+  .header-logo span { color: rgba(255,255,255,0.65); }
+  .header-sub {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    font-family: var(--font);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-family: var(--font-latin);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-top: 12px;
+  }
+  .progress-track {
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, rgba(255,255,255,0.7), #fff);
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    font-family: var(--font-latin);
+  }
+
+  /* ── AUTOSAVE TOAST ── */
+  .autosave-toast {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-60px);
+    background: var(--teal-dark);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    font-family: var(--font-latin);
+    white-space: nowrap;
+    box-shadow: var(--shadow-lg);
+  }
+  .autosave-toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── EXEC BAR ── */
+  .exec-bar {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .exec-bar-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-family: var(--font-latin);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .exec-bar input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 13px;
+    font-family: var(--font);
+    padding: 8px 12px;
+    color: var(--text);
+    transition: border-color var(--transition);
+  }
+  .exec-bar input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  /* ── SECTION TABS ── */
+  .section-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 12px 14px 10px;
+    scrollbar-width: none;
+    background: var(--bg);
+    position: sticky;
+    top: 112px;
+    z-index: 90;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font-latin);
+    position: relative;
+  }
+  .tab:hover { border-color: var(--teal-mid); color: var(--teal); }
+  .tab.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+    box-shadow: 0 2px 10px var(--teal-glow);
+  }
+  .tab.completed {
+    background: var(--teal-light);
+    border-color: var(--teal-mid);
+    color: var(--teal-dark);
+  }
+  .tab.completed::after {
+    content: ' ✓';
+    font-size: 10px;
+  }
+  .tab.has-errors {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* ── CARDS ── */
+  .section-card {
+    margin: 14px 14px 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: none;
+    animation: fadeIn 0.22s ease;
+  }
+  .section-card.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-header {
+    background: linear-gradient(100deg, var(--teal-light) 0%, rgba(224,242,241,0.3) 100%);
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px var(--teal-glow);
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    font-family: var(--font);
+    line-height: 1.4;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+    font-family: var(--font-latin);
+  }
+
+  .section-body { padding: 18px 18px 6px; }
+
+  /* ── FIELDS ── */
+  .field { margin-bottom: 20px; }
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: var(--font);
+    line-height: 1.7;
+  }
+  .req { color: var(--danger); font-size: 14px; line-height: 1; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text);
+    background: #FAFCFC;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    -webkit-appearance: none;
+    line-height: 1.6;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--teal-glow);
+  }
+  input.error, textarea.error, select.error {
+    border-color: var(--danger);
+    background: var(--danger-light);
+  }
+  input.error:focus, textarea.error:focus {
+    box-shadow: 0 0 0 3px rgba(211,47,47,0.12);
+  }
+  textarea { resize: vertical; min-height: 82px; }
+
+  .field-error {
+    font-size: 11.5px;
+    color: var(--danger);
+    margin-top: 5px;
+    font-family: var(--font);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  ::placeholder { font-family: var(--font); color: var(--text-light); opacity: 1; }
+
+  /* ── CHECKBOX / RADIO ── */
+  .check-group, .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .check-item, .radio-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--font);
+    background: #FAFCFC;
+    transition: all var(--transition);
+    user-select: none;
+    line-height: 1.5;
+  }
+  .check-item:hover, .radio-item:hover {
+    border-color: var(--teal-mid);
+    background: var(--teal-light);
+  }
+  .check-item.selected {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 600;
+  }
+  .radio-item.selected {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px var(--teal-glow);
+  }
+  .check-item input, .radio-item input { display: none; }
+
+  /* ── RATING ── */
+  .rating-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .rating-btn {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #FAFCFC;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-latin);
+  }
+  .rating-btn:hover { border-color: var(--teal-mid); transform: translateY(-1px); }
+  .rating-btn.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--teal-glow);
+  }
+  .rating-hint {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 6px;
+    font-family: var(--font);
+    line-height: 1.5;
+  }
+
+  /* ── GPS / PHOTO BOXES ── */
+  .special-box {
+    background: linear-gradient(135deg, #E3F7F5, #F0FBF9);
+    border: 2px dashed var(--teal-mid);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .special-box h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+    font-family: var(--font);
+    line-height: 1.6;
+  }
+  .special-box p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    font-family: var(--font);
+    line-height: 1.7;
+  }
+  .special-box.required-missing {
+    border-color: var(--danger);
+    background: linear-gradient(135deg, #FFEBEE, #FFF5F5);
+  }
+
+  .gps-status {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    display: none;
+    line-height: 1.6;
+    align-items: center;
+    gap: 6px;
+  }
+  .gps-status.success { background: var(--success-light); color: var(--success); display: flex; }
+  .gps-status.error { background: var(--danger-light); color: var(--danger); display: flex; }
+  .gps-status.loading { background: var(--teal-light); color: var(--teal-dark); display: flex; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition);
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: var(--teal-dark); box-shadow: 0 4px 14px var(--teal-glow); }
+  .btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+  .btn-outline:hover { background: var(--teal-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #E65100; box-shadow: 0 4px 14px rgba(255,111,0,0.25); }
+  .btn-ghost { background: transparent; color: var(--text-light); border: 2px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--teal-mid); color: var(--teal); }
+  .btn-full { width: 100%; justify-content: center; }
+  .btn-sm { padding: 8px 14px; font-size: 12px; }
+  .btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+  /* ── PHOTO GRID ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .photo-thumb {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--border);
+    background: var(--bg);
+  }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-remove {
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 22px; height: 22px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: background var(--transition);
+  }
+  .photo-remove:hover { background: var(--danger); }
+  .photo-add {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    border: 2px dashed var(--teal-mid);
+    background: var(--teal-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 4px;
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font);
+    transition: all var(--transition);
+  }
+  .photo-add:hover { background: #B2DFDB; border-color: var(--teal); }
+  .photo-add .plus { font-size: 26px; line-height: 1; }
+
+  /* ── FEE TABLE ── */
+  .fee-table-wrap { border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 4px; }
+  .fee-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+  .fee-row:last-child { border-bottom: none; }
+  .fee-row:hover { background: #FAFCFC; }
+  .fee-name { flex: 1; font-size: 12.5px; color: var(--text-mid); font-weight: 500; font-family: var(--font); }
+  .fee-inputs { display: flex; gap: 6px; align-items: center; }
+  .fee-inputs input { width: 76px; padding: 7px 9px; font-size: 12px; text-align: center; }
+  .fee-sep { font-size: 11px; color: var(--text-light); font-family: var(--font-latin); }
+
+  /* ── MONTH / HOUR GRIDS ── */
+  .month-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .month-cell {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    background: #FAFCFC;
+    transition: border-color var(--transition);
+  }
+  .month-cell:hover { border-color: var(--teal-mid); }
+  .month-name { font-size: 11px; font-weight: 700; color: var(--teal-dark); margin-bottom: 6px; font-family: var(--font-latin); }
+  .month-cell input { padding: 7px 8px; font-size: 12px; margin-bottom: 6px; }
+  .month-cell .radio-group { gap: 4px; }
+  .month-cell .radio-item { padding: 4px 7px; font-size: 10px; border-radius: 6px; }
+
+  .hour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .hour-cell { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px; background: #FAFCFC; }
+  .hour-label { font-size: 11px; font-weight: 700; color: var(--text-mid); margin-bottom: 6px; font-family: var(--font-latin); }
+
+  /* ── LAYOUT HELPERS ── */
+  .divider { height: 1px; background: var(--border); margin: 22px 0; }
+  .sub-section-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font);
+    line-height: 1.5;
+  }
+  .info-banner {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--teal-dark);
+    margin-bottom: 16px;
+    line-height: 1.7;
+    font-family: var(--font);
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+    align-items: center;
+  }
+  .step-counter {
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+    font-family: var(--font-latin);
+    white-space: nowrap;
+  }
+
+  /* ── SUBMIT OVERLAY ── */
+  .submit-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+  .submit-overlay.show { display: flex; }
+  .submit-modal {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    font-family: var(--font);
+    animation: modalIn 0.28s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn { from { opacity:0; transform:scale(0.9) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+  .submit-modal .big-icon { font-size: 52px; margin-bottom: 14px; display: block; }
+  .submit-modal h2 { font-size: 20px; color: var(--teal-dark); margin-bottom: 8px; font-family: var(--font); line-height: 1.4; }
+  .submit-modal p { font-size: 13px; color: var(--text-light); margin-bottom: 20px; line-height: 1.7; font-family: var(--font); }
+
+  /* ── SETTINGS ── */
+  .settings-fab {
+    position: fixed;
+    bottom: 72px; right: 14px;
+    z-index: 60;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px var(--teal-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+  }
+  .settings-fab:hover { background: var(--teal-dark); transform: rotate(30deg); }
+  .settings-panel {
+    display: none;
+    position: fixed;
+    bottom: 124px; right: 14px;
+    z-index: 60;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    width: 310px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--border);
+    animation: slideUp 0.2s ease;
+  }
+  .settings-panel.open { display: block; }
+  @keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .settings-panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+    font-family: var(--font);
+  }
+  .settings-panel-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    line-height: 1.7;
+    font-family: var(--font);
+  }
+  #urlStatus {
+    font-size: 11px;
+    margin-top: 7px;
+    font-family: var(--font);
+    line-height: 1.5;
+  }
+
+  /* ── DRAFT RESTORE BANNER ── */
+  .draft-banner {
+    background: var(--warning-light);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 12px 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    font-family: var(--font);
+    color: var(--warning);
+    font-weight: 600;
+  }
+  .draft-banner-actions { display: flex; gap: 8px; }
+  .draft-banner button {
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-latin);
+  }
+  .draft-btn-restore { background: var(--accent); color: #fff; }
+  .draft-btn-discard { background: transparent; color: var(--text-light); border: 1.5px solid var(--border) !important; }
+
+  /* ── VALIDATION SUMMARY ── */
+  .validation-summary {
+    background: var(--danger-light);
+    border: 2px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin: 12px 14px 0;
+    font-family: var(--font);
+    display: none;
+  }
+  .validation-summary.show { display: block; }
+  .validation-summary-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 8px;
+  }
+  .validation-summary li {
+    font-size: 12px;
+    color: var(--danger);
+    margin-left: 14px;
+    line-height: 1.8;
+    cursor: pointer;
+  }
+  .validation-summary li:hover { text-decoration: underline; }
+
+  /* ── DECLARATION BOX ── */
+  .declaration-box {
+    background: var(--teal-light);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* ── RECOMMENDATION ── */
+  #i_recommend .radio-item[data-val="✅ Strongly Recommend"] { background: #E8F5E9; border-color: #2E7D32; color: #1B5E20; }
+  #i_recommend .radio-item[data-val="✅ Strongly Recommend"].selected { background: #2E7D32; color: #fff; border-color: #2E7D32; }
+  #i_recommend .radio-item[data-val="⏳ Needs Review"] { background: #FFF8E1; border-color: #F9A825; color: #E65100; }
+  #i_recommend .radio-item[data-val="⏳ Needs Review"].selected { background: #F9A825; color: #fff; border-color: #F9A825; }
+  #i_recommend .radio-item[data-val="❌ Not Recommended"] { background: #FFEBEE; border-color: #C62828; color: #B71C1C; }
+  #i_recommend .radio-item[data-val="❌ Not Recommended"].selected { background: #C62828; color: #fff; border-color: #C62828; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinning { animation: spin 1s linear infinite; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- AUTOSAVE TOAST -->
+<div class="autosave-toast" id="autosaveToast">💾 Draft saved automatically</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-logo">oraly<span>.in</span></div>
+      <div class="header-sub">Dentist Empanelment — Field Form</div>
+    </div>
+    <div class="header-badge">🦷 Field</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:11%"></div>
+    </div>
+    <div class="progress-meta">
+      <span id="progressText">Section 1 of 9</span>
+      <span id="progressPct">11%</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXECUTIVE INFO -->
+<div class="exec-bar">
+  <div class="exec-bar-label">👤 Exec</div>
+  <input type="text" id="execName" placeholder="आपका नाम + Employee ID (Rahul — ORL-041)" />
+</div>
+
+<!-- SECTION TABS -->
+<div class="section-tabs" id="sectionTabs">
+  <div class="tab active" onclick="goTo(0)">A: Basic</div>
+  <div class="tab" onclick="goTo(1)">B: Infra</div>
+  <div class="tab" onclick="goTo(2)">C: Fees</div>
+  <div class="tab" onclick="goTo(3)">D: Pricing</div>
+  <div class="tab" onclick="goTo(4)">E: Footfall</div>
+  <div class="tab" onclick="goTo(5)">F: Patient</div>
+  <div class="tab" onclick="goTo(6)">G: Market</div>
+  <div class="tab" onclick="goTo(7)">H: Digital</div>
+  <div class="tab" onclick="goTo(8)">I: Final</div>
+</div>
+
+<!-- DRAFT RESTORE BANNER -->
+<div class="draft-banner" id="draftBanner" style="display:none;">
+  <span>📂 Unsaved draft found. Restore?</span>
+  <div class="draft-banner-actions">
+    <button class="draft-btn-restore" onclick="restoreDraft()">Restore</button>
+    <button class="draft-btn-discard" onclick="discardDraft()">Discard</button>
+  </div>
+</div>
+
+<!-- VALIDATION SUMMARY -->
+<div class="validation-summary" id="validationSummary">
+  <div class="validation-summary-title">⚠️ कृपया यह fields पूरी करें:</div>
+  <ul id="validationList"></ul>
+</div>
+
+<!-- ======= SECTION A ======= -->
+<div class="section-card active" id="sec0">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div>
+      <div class="section-title">Section A — मूलभूत जानकारी</div>
+      <div class="section-subtitle">Basic Information + GPS + Photos</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="special-box" id="gpsBox">
+      <h3>📍 Clinic Location Tag करें</h3>
+      <p>Clinic के अंदर या बाहर खड़े होकर tap करें <span class="req">*</span></p>
+      <button class="btn btn-teal btn-full" onclick="captureGPS()">
+        <span>📍</span> अभी Location Capture करें
+      </button>
+      <div class="gps-status" id="gpsStatus"></div>
+      <div id="gpsDisplay" style="margin-top:8px;font-size:11px;color:var(--text-light);display:none;font-family:var(--font-latin);"></div>
+    </div>
+
+    <div class="special-box" style="text-align:left;" id="photoBox">
+      <h3 style="text-align:center;">📷 Clinic Photos <span class="req">*</span></h3>
+      <p style="text-align:center;">बाहर का board + reception + chair area की photos</p>
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
+        <button class="btn btn-teal" style="flex:1;justify-content:center;" onclick="document.getElementById('cameraInput').click()">📸 Camera</button>
+        <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="document.getElementById('photoInput').click()">🖼️ Gallery</button>
+      </div>
+      <div class="photo-grid" id="photoGrid">
+        <div class="photo-add" onclick="document.getElementById('cameraInput').click()">
+          <span class="plus">+</span>
+          <span>Photo Add</span>
+        </div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotos(this)" style="display:none"/>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" multiple onchange="handlePhotos(this)" style="display:none"/>
+      <div id="photoCount" style="text-align:center;margin-top:8px;font-size:11px;color:var(--text-light);font-family:var(--font-latin);">0 photos added</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">डेंटिस्ट का पूरा नाम <span class="req">*</span></label>
+      <input type="text" id="a_name" placeholder="Dr. पूरा नाम" />
+    </div>
+    <div class="field">
+      <label class="field-label">Qualification <span class="req">*</span></label>
+      <div class="radio-group" id="a_qual">
+        <div class="radio-item" data-val="BDS" onclick="radioSel(this,'a_qual')">BDS</div>
+        <div class="radio-item" data-val="MDS" onclick="radioSel(this,'a_qual')">MDS</div>
+        <div class="radio-item" data-val="BDS+Specialization" onclick="radioSel(this,'a_qual')">BDS + Spec.</div>
+        <div class="radio-item" data-val="Other" onclick="radioSel(this,'a_qual')">Other</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">MDS Specialization (यदि लागू)</label>
+      <input type="text" id="a_mds_spec" placeholder="Endodontics, Orthodontics..." />
+    </div>
+    <div class="field">
+      <label class="field-label">Clinic का नाम <span class="req">*</span></label>
+      <input type="text" id="a_clinic" placeholder="Clinic name" />
+    </div>
+    <div class="field">
+      <label class="field-label">पूरा पता <span class="req">*</span></label>
+      <textarea id="a_address" placeholder="मोहल्ला, शहर, जिला, पिनकोड..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Mobile Number <span class="req">*</span></label>
+      <input type="tel" id="a_mobile" placeholder="+91 XXXXXXXXXX" />
+    </div>
+    <div class="field">
+      <label class="field-label">WhatsApp Number (अलग हो तो)</label>
+      <input type="tel" id="a_whatsapp" placeholder="+91 XXXXXXXXXX" />
+    </div>
+    <div class="field">
+      <label class="field-label">Email (वैकल्पिक)</label>
+      <input type="email" id="a_email" placeholder="example@email.com" />
+    </div>
+    <div class="field">
+      <label class="field-label">Google Maps Link (यदि उपलब्ध)</label>
+      <input type="text" id="a_gmaps" placeholder="maps.google.com/..." />
+    </div>
+    <div class="field">
+      <label class="field-label">State Dental Council Reg. No.</label>
+      <input type="text" id="a_regno" placeholder="Registration number" />
+    </div>
+    <div class="field">
+      <label class="field-label">Practice अनुभव (वर्षों में)</label>
+      <input type="number" id="a_exp" placeholder="8" min="0" max="50" />
+    </div>
+
+  </div>
+</div>
+
+<!-- ======= SECTION B ======= -->
+<div class="section-card" id="sec1">
+  <div class="section-header">
+    <div class="section-icon">🏥</div>
+    <div>
+      <div class="section-title">Section B — Clinic Infrastructure</div>
+      <div class="section-subtitle">Facilities & Setup</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field">
+      <label class="field-label">Clinic किसकी है?</label>
+      <div class="radio-group" id="b_ownership">
+        <div class="radio-item" data-val="खुद की" onclick="radioSel(this,'b_ownership')">खुद की</div>
+        <div class="radio-item" data-val="किराए पर" onclick="radioSel(this,'b_ownership')">किराए पर</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Dental Chairs की संख्या <span class="req">*</span></label>
+      <div class="radio-group" id="b_chairs">
+        <div class="radio-item" data-val="1" onclick="radioSel(this,'b_chairs')">1</div>
+        <div class="radio-item" data-val="2" onclick="radioSel(this,'b_chairs')">2</div>
+        <div class="radio-item" data-val="3" onclick="radioSel(this,'b_chairs')">3</div>
+        <div class="radio-item" data-val="4+" onclick="radioSel(this,'b_chairs')">4+</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Waiting Area</label>
+      <div class="radio-group" id="b_waiting">
+        <div class="radio-item" data-val="हाँ — अच्छी" onclick="radioSel(this,'b_waiting')">हाँ — अच्छी</div>
+        <div class="radio-item" data-val="हाँ — सीमित" onclick="radioSel(this,'b_waiting')">हाँ — सीमित</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'b_waiting')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">X-Ray Facility</label>
+      <div class="check-group" id="b_xray">
+        <div class="check-item" data-val="OPG" onclick="checkSel(this)">OPG</div>
+        <div class="check-item" data-val="RVG" onclick="checkSel(this)">RVG</div>
+        <div class="check-item" data-val="Periapical" onclick="checkSel(this)">Periapical</div>
+        <div class="check-item" data-val="कोई नहीं" onclick="checkSel(this)">कोई नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Sterilization Setup</label>
+      <div class="check-group" id="b_steril">
+        <div class="check-item" data-val="Autoclave" onclick="checkSel(this)">Autoclave</div>
+        <div class="check-item" data-val="Chemical" onclick="checkSel(this)">Chemical</div>
+        <div class="check-item" data-val="UV Cabinet" onclick="checkSel(this)">UV Cabinet</div>
+        <div class="check-item" data-val="नहीं" onclick="checkSel(this)">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">AC / Ventilation</label>
+      <div class="radio-group" id="b_ac">
+        <div class="radio-item" data-val="AC है" onclick="radioSel(this,'b_ac')">AC है</div>
+        <div class="radio-item" data-val="Fan only" onclick="radioSel(this,'b_ac')">Fan only</div>
+        <div class="radio-item" data-val="कोई नहीं" onclick="radioSel(this,'b_ac')">कोई नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Parking सुविधा</label>
+      <div class="radio-group" id="b_parking">
+        <div class="radio-item" data-val="आसान" onclick="radioSel(this,'b_parking')">आसान</div>
+        <div class="radio-item" data-val="कठिन" onclick="radioSel(this,'b_parking')">कठिन</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'b_parking')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Clinic तक पहुँच</label>
+      <div class="check-group" id="b_access">
+        <div class="check-item" data-val="सड़क पर" onclick="checkSel(this)">सड़क पर</div>
+        <div class="check-item" data-val="गली में" onclick="checkSel(this)">गली में</div>
+        <div class="check-item" data-val="ऊपरी मंज़िल" onclick="checkSel(this)">ऊपरी मंज़िल</div>
+        <div class="check-item" data-val="बेसमेंट" onclick="checkSel(this)">बेसमेंट</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Clinic Staff</label>
+      <div class="check-group" id="b_staff">
+        <div class="check-item" data-val="Assistant" onclick="checkSel(this)">Assistant</div>
+        <div class="check-item" data-val="Receptionist" onclick="checkSel(this)">Receptionist</div>
+        <div class="check-item" data-val="दोनों" onclick="checkSel(this)">दोनों</div>
+        <div class="check-item" data-val="कोई नहीं" onclick="checkSel(this)">कोई नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Digital Payment</label>
+      <div class="check-group" id="b_payment">
+        <div class="check-item" data-val="UPI" onclick="checkSel(this)">UPI</div>
+        <div class="check-item" data-val="Card" onclick="checkSel(this)">Card</div>
+        <div class="check-item" data-val="Cash only" onclick="checkSel(this)">Cash only</div>
+        <div class="check-item" data-val="सभी" onclick="checkSel(this)">सभी</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Online Appointment System</label>
+      <div class="radio-group" id="b_appt">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'b_appt')">हाँ</div>
+        <div class="radio-item" data-val="WhatsApp से" onclick="radioSel(this,'b_appt')">WhatsApp से</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'b_appt')">नहीं</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION C ======= -->
+<div class="section-card" id="sec2">
+  <div class="section-header">
+    <div class="section-icon">💰</div>
+    <div>
+      <div class="section-title">Section C — Services & Fee Structure</div>
+      <div class="section-subtitle">Treatment fees in ₹</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="info-banner">💡 Approximate fee range भरें — Min से Max ₹ में</div>
+    <div class="fee-table-wrap" id="feeTable"></div>
+    <div class="divider"></div>
+    <div class="field">
+      <label class="field-label">EMI / Installment सुविधा</label>
+      <div class="radio-group" id="c_emi">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'c_emi')">हाँ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'c_emi')">नहीं</div>
+        <div class="radio-item" data-val="Selected cases में" onclick="radioSel(this,'c_emi')">Selected cases</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Insurance-linked treatment accept</label>
+      <div class="radio-group" id="c_insurance">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'c_insurance')">हाँ</div>
+        <div class="radio-item" data-val="कभी-कभी" onclick="radioSel(this,'c_insurance')">कभी-कभी</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'c_insurance')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Special Packages (Family Pack, Senior discount आदि)</label>
+      <textarea id="c_packages" placeholder="Details लिखें..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION D ======= -->
+<div class="section-card" id="sec3">
+  <div class="section-header">
+    <div class="section-icon">🧠</div>
+    <div>
+      <div class="section-title">Section D — Patient & Pricing Insights</div>
+      <div class="section-subtitle">Ground reality</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="sub-section-title">▸ D1 — Treatment Cost</div>
+    <div class="field">
+      <label class="field-label">मरीज़ treatment cost ज़्यादा मानते हैं?</label>
+      <div class="rating-row" id="d_costperception">
+        <div class="rating-btn" onclick="ratingSel(this,'d_costperception')">1</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_costperception')">2</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_costperception')">3</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_costperception')">4</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_costperception')">5</div>
+      </div>
+      <div class="rating-hint">1 = बहुत कम &nbsp;·&nbsp; 5 = बहुत अधिक</div>
+    </div>
+    <div class="field">
+      <label class="field-label">सबसे ज़्यादा cost objection किस treatment पर?</label>
+      <div class="check-group" id="d_costobj">
+        <div class="check-item" data-val="RCT" onclick="checkSel(this)">RCT</div>
+        <div class="check-item" data-val="Crown/Cap" onclick="checkSel(this)">Crown/Cap</div>
+        <div class="check-item" data-val="Implant" onclick="checkSel(this)">Implant</div>
+        <div class="check-item" data-val="Denture" onclick="checkSel(this)">Denture</div>
+        <div class="check-item" data-val="Braces" onclick="checkSel(this)">Braces</div>
+        <div class="check-item" data-val="Scaling" onclick="checkSel(this)">Scaling</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Cost objection आने पर क्या करते हैं?</label>
+      <div class="check-group" id="d_costobjaction">
+        <div class="check-item" data-val="Explain करते हैं" onclick="checkSel(this)">Explain</div>
+        <div class="check-item" data-val="Discount देते हैं" onclick="checkSel(this)">Discount</div>
+        <div class="check-item" data-val="Cheaper option" onclick="checkSel(this)">Cheaper option</div>
+        <div class="check-item" data-val="मरीज़ चला जाता है" onclick="checkSel(this)">मरीज़ जाता है</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">मरीज़ किस budget में expect करते हैं?</label>
+      <input type="text" id="d_budget" placeholder="₹200–500 तक..." />
+    </div>
+    <div class="divider"></div>
+    <div class="sub-section-title">▸ D2 — Discount & Negotiation</div>
+    <div class="field">
+      <label class="field-label">कितने % मरीज़ discount माँगते हैं?</label>
+      <div class="rating-row" id="d_discpct">
+        <div class="rating-btn" onclick="ratingSel(this,'d_discpct')">1</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_discpct')">2</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_discpct')">3</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_discpct')">4</div>
+        <div class="rating-btn" onclick="ratingSel(this,'d_discpct')">5</div>
+      </div>
+      <div class="rating-hint">1 = बहुत कम &nbsp;·&nbsp; 5 = बहुत अधिक</div>
+    </div>
+    <div class="field">
+      <label class="field-label">Discount देते हैं?</label>
+      <div class="radio-group" id="d_discount">
+        <div class="radio-item" data-val="हाँ — नियमित" onclick="radioSel(this,'d_discount')">हाँ — नियमित</div>
+        <div class="radio-item" data-val="कभी-कभी" onclick="radioSel(this,'d_discount')">कभी-कभी</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'d_discount')">नहीं</div>
+        <div class="radio-item" data-val="Special cases" onclick="radioSel(this,'d_discount')">Special cases</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Discount किस आधार पर?</label>
+      <div class="check-group" id="d_discbasis">
+        <div class="check-item" data-val="परिचित" onclick="checkSel(this)">परिचित</div>
+        <div class="check-item" data-val="गरीब मरीज़" onclick="checkSel(this)">गरीब मरीज़</div>
+        <div class="check-item" data-val="Multiple treatment" onclick="checkSel(this)">Multiple</div>
+        <div class="check-item" data-val="Referral" onclick="checkSel(this)">Referral</div>
+        <div class="check-item" data-val="Festival season" onclick="checkSel(this)">Festival</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Referral-based discount से comfortable?</label>
+      <div class="radio-group" id="d_refdisc">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'d_refdisc')">हाँ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'d_refdisc')">नहीं</div>
+        <div class="radio-item" data-val="Discuss करना है" onclick="radioSel(this,'d_refdisc')">Discuss करना है</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION E ======= -->
+<div class="section-card" id="sec4">
+  <div class="section-header">
+    <div class="section-icon">📅</div>
+    <div>
+      <div class="section-title">Section E — Footfall Pattern</div>
+      <div class="section-subtitle">Monthly & Hourly patterns</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="sub-section-title">▸ E1 — Monthly Pattern</div>
+    <div class="month-grid" id="monthGrid"></div>
+    <div class="divider"></div>
+    <div class="field">
+      <label class="field-label">सबसे कम मरीज़ किस season में?</label>
+      <div class="check-group" id="e_lowseasn">
+        <div class="check-item" data-val="गर्मी" onclick="checkSel(this)">गर्मी</div>
+        <div class="check-item" data-val="बरसात" onclick="checkSel(this)">बरसात</div>
+        <div class="check-item" data-val="सर्दी" onclick="checkSel(this)">सर्दी</div>
+        <div class="check-item" data-val="त्योहार" onclick="checkSel(this)">त्योहार</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Low season daily average patients</label>
+      <input type="number" id="e_lowavg" placeholder="5" min="0" />
+    </div>
+    <div class="field">
+      <label class="field-label">Peak season daily average patients</label>
+      <input type="number" id="e_peakavg" placeholder="20" min="0" />
+    </div>
+    <div class="field">
+      <label class="field-label">Weekend पर patients ज़्यादा?</label>
+      <div class="radio-group" id="e_weekend">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'e_weekend')">हाँ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'e_weekend')">नहीं</div>
+        <div class="radio-item" data-val="Same रहता है" onclick="radioSel(this,'e_weekend')">Same रहता है</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="sub-section-title">▸ E2 — Hourly Pattern</div>
+    <div class="hour-grid" id="hourGrid"></div>
+    <div class="field" style="margin-top:14px;">
+      <label class="field-label">सबसे व्यस्त समय</label>
+      <div class="radio-group" id="e_busytime">
+        <div class="radio-item" data-val="सुबह 9-12" onclick="radioSel(this,'e_busytime')">सुबह 9–12</div>
+        <div class="radio-item" data-val="दोपहर 12-3" onclick="radioSel(this,'e_busytime')">दोपहर 12–3</div>
+        <div class="radio-item" data-val="शाम 4-7" onclick="radioSel(this,'e_busytime')">शाम 4–7</div>
+        <div class="radio-item" data-val="रात 7-9" onclick="radioSel(this,'e_busytime')">रात 7–9</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">दोपहर में clinic बंद रखते हैं?</label>
+      <div class="radio-group" id="e_lunchclose">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'e_lunchclose')">हाँ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'e_lunchclose')">नहीं</div>
+        <div class="radio-item" data-val="कभी-कभी" onclick="radioSel(this,'e_lunchclose')">कभी-कभी</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION F ======= -->
+<div class="section-card" id="sec5">
+  <div class="section-header">
+    <div class="section-icon">🤝</div>
+    <div>
+      <div class="section-title">Section F — Patient Behaviour</div>
+      <div class="section-subtitle">Completion, Trust & Awareness</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="sub-section-title">▸ F1 — Treatment Completion</div>
+    <div class="field">
+      <label class="field-label">मरीज़ बीच में treatment छोड़ देते हैं?</label>
+      <div class="rating-row" id="f_dropout">
+        <div class="rating-btn" onclick="ratingSel(this,'f_dropout')">1</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_dropout')">2</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_dropout')">3</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_dropout')">4</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_dropout')">5</div>
+      </div>
+      <div class="rating-hint">1 = बहुत कम &nbsp;·&nbsp; 5 = बहुत अधिक</div>
+    </div>
+    <div class="field">
+      <label class="field-label">सबसे ज़्यादा dropout किस treatment में?</label>
+      <div class="check-group" id="f_droptreat">
+        <div class="check-item" data-val="RCT" onclick="checkSel(this)">RCT</div>
+        <div class="check-item" data-val="Braces" onclick="checkSel(this)">Braces</div>
+        <div class="check-item" data-val="Denture" onclick="checkSel(this)">Denture</div>
+        <div class="check-item" data-val="Multiple extractions" onclick="checkSel(this)">Multiple Ext.</div>
+        <div class="check-item" data-val="Scaling followup" onclick="checkSel(this)">Scaling FU</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Treatment छोड़ने के मुख्य कारण?</label>
+      <div class="check-group" id="f_dropreason">
+        <div class="check-item" data-val="Cost" onclick="checkSel(this)">Cost</div>
+        <div class="check-item" data-val="Time नहीं" onclick="checkSel(this)">Time नहीं</div>
+        <div class="check-item" data-val="दर्द का डर" onclick="checkSel(this)">दर्द का डर</div>
+        <div class="check-item" data-val="Relief मिल गई" onclick="checkSel(this)">Relief मिली</div>
+        <div class="check-item" data-val="दूसरे डेंटिस्ट" onclick="checkSel(this)">दूसरे डेंटिस्ट</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="sub-section-title">▸ F2 — Self-Medication & Awareness</div>
+    <div class="field">
+      <label class="field-label">मरीज़ पहले chemist से दवा लेकर आते हैं?</label>
+      <div class="rating-row" id="f_selfmed">
+        <div class="rating-btn" onclick="ratingSel(this,'f_selfmed')">1</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_selfmed')">2</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_selfmed')">3</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_selfmed')">4</div>
+        <div class="rating-btn" onclick="ratingSel(this,'f_selfmed')">5</div>
+      </div>
+      <div class="rating-hint">1 = बहुत कम &nbsp;·&nbsp; 5 = बहुत अधिक</div>
+    </div>
+    <div class="field">
+      <label class="field-label">मरीज़ आमतौर पर किस stage पर आते हैं?</label>
+      <div class="radio-group" id="f_stage">
+        <div class="radio-item" data-val="शुरुआती दर्द में" onclick="radioSel(this,'f_stage')">शुरुआती दर्द में</div>
+        <div class="radio-item" data-val="काफी बढ़ने पर" onclick="radioSel(this,'f_stage')">काफी बढ़ने पर</div>
+        <div class="radio-item" data-val="Emergency में" onclick="radioSel(this,'f_stage')">Emergency में</div>
+        <div class="radio-item" data-val="Routine checkup" onclick="radioSel(this,'f_stage')">Routine checkup</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="sub-section-title">▸ F3 — Trust & Loyalty</div>
+    <div class="field">
+      <label class="field-label">मरीज़ दूसरे डेंटिस्ट से opinion लेते हैं?</label>
+      <div class="radio-group" id="f_opinion">
+        <div class="radio-item" data-val="अक्सर" onclick="radioSel(this,'f_opinion')">अक्सर</div>
+        <div class="radio-item" data-val="कभी-कभी" onclick="radioSel(this,'f_opinion')">कभी-कभी</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'f_opinion')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">मरीज़ referred होकर आते हैं (word of mouth)?</label>
+      <div class="radio-group" id="f_referral">
+        <div class="radio-item" data-val="ज़्यादातर" onclick="radioSel(this,'f_referral')">ज़्यादातर</div>
+        <div class="radio-item" data-val="कुछ" onclick="radioSel(this,'f_referral')">कुछ</div>
+        <div class="radio-item" data-val="बहुत कम" onclick="radioSel(this,'f_referral')">बहुत कम</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Google Reviews / Rating</label>
+      <div class="radio-group" id="f_rating">
+        <div class="radio-item" data-val="हाँ — 4+ star" onclick="radioSel(this,'f_rating')">4+ ⭐</div>
+        <div class="radio-item" data-val="हाँ — 3-4 star" onclick="radioSel(this,'f_rating')">3–4 ⭐</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'f_rating')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">मरीज़ के साथ सबसे बड़ी challenge?</label>
+      <textarea id="f_challenge" placeholder="अपने शब्दों में लिखें..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION G ======= -->
+<div class="section-card" id="sec6">
+  <div class="section-header">
+    <div class="section-icon">🏙️</div>
+    <div>
+      <div class="section-title">Section G — Local Market</div>
+      <div class="section-subtitle">Competition & Area Insights</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field">
+      <label class="field-label">आसपास कितने dental clinics?</label>
+      <div class="radio-group" id="g_competitors">
+        <div class="radio-item" data-val="1-2" onclick="radioSel(this,'g_competitors')">1–2</div>
+        <div class="radio-item" data-val="3-5" onclick="radioSel(this,'g_competitors')">3–5</div>
+        <div class="radio-item" data-val="5-10" onclick="radioSel(this,'g_competitors')">5–10</div>
+        <div class="radio-item" data-val="10+" onclick="radioSel(this,'g_competitors')">10+</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Nearest competitor की दूरी</label>
+      <div class="radio-group" id="g_compdist">
+        <div class="radio-item" data-val="100m" onclick="radioSel(this,'g_compdist')">100 मीटर</div>
+        <div class="radio-item" data-val="500m" onclick="radioSel(this,'g_compdist')">500 मीटर</div>
+        <div class="radio-item" data-val="1km" onclick="radioSel(this,'g_compdist')">1 km</div>
+        <div class="radio-item" data-val="1km+" onclick="radioSel(this,'g_compdist')">1+ km</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Clinic की सबसे बड़ी USP</label>
+      <div class="check-group" id="g_usp">
+        <div class="check-item" data-val="Quality" onclick="checkSel(this)">Quality</div>
+        <div class="check-item" data-val="Price" onclick="checkSel(this)">Price</div>
+        <div class="check-item" data-val="Experience" onclick="checkSel(this)">Experience</div>
+        <div class="check-item" data-val="Location" onclick="checkSel(this)">Location</div>
+        <div class="check-item" data-val="Trust" onclick="checkSel(this)">Trust</div>
+        <div class="check-item" data-val="Speed" onclick="checkSel(this)">Speed</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">मुख्य patient type</label>
+      <div class="radio-group" id="g_pattype">
+        <div class="radio-item" data-val="Lower income" onclick="radioSel(this,'g_pattype')">Lower income</div>
+        <div class="radio-item" data-val="Middle class" onclick="radioSel(this,'g_pattype')">Middle class</div>
+        <div class="radio-item" data-val="Upper middle" onclick="radioSel(this,'g_pattype')">Upper middle</div>
+        <div class="radio-item" data-val="Mixed" onclick="radioSel(this,'g_pattype')">Mixed</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Area में dental awareness</label>
+      <div class="radio-group" id="g_awareness">
+        <div class="radio-item" data-val="बहुत कम" onclick="radioSel(this,'g_awareness')">बहुत कम</div>
+        <div class="radio-item" data-val="थोड़ी" onclick="radioSel(this,'g_awareness')">थोड़ी</div>
+        <div class="radio-item" data-val="अच्छी" onclick="radioSel(this,'g_awareness')">अच्छी</div>
+        <div class="radio-item" data-val="बहुत अच्छी" onclick="radioSel(this,'g_awareness')">बहुत अच्छी</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Area की सबसे बड़ी dental health problem</label>
+      <input type="text" id="g_bigproblem" placeholder="पान-तंबाकू, fluorosis..." />
+    </div>
+    <div class="field">
+      <label class="field-label">Govt. dental camp / scheme का असर</label>
+      <textarea id="g_govtcamp" placeholder="असर बताएँ..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION H ======= -->
+<div class="section-card" id="sec7">
+  <div class="section-header">
+    <div class="section-icon">📱</div>
+    <div>
+      <div class="section-title">Section H — Digital Readiness</div>
+      <div class="section-subtitle">Tech & Referral Readiness</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field">
+      <label class="field-label">Smartphone regularly use करते हैं?</label>
+      <div class="radio-group" id="h_smartphone">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_smartphone')">हाँ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_smartphone')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">WhatsApp पर case photos share कर सकते हैं?</label>
+      <div class="radio-group" id="h_waphotos">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_waphotos')">हाँ</div>
+        <div class="radio-item" data-val="Privacy concern" onclick="radioSel(this,'h_waphotos')">Privacy concern</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_waphotos')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Digital prescription / record रखते हैं?</label>
+      <div class="radio-group" id="h_digirec">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_digirec')">हाँ</div>
+        <div class="radio-item" data-val="Partially" onclick="radioSel(this,'h_digirec')">Partially</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_digirec')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Social Media presence</label>
+      <div class="check-group" id="h_social">
+        <div class="check-item" data-val="Facebook" onclick="checkSel(this)">Facebook</div>
+        <div class="check-item" data-val="Instagram" onclick="checkSel(this)">Instagram</div>
+        <div class="check-item" data-val="YouTube" onclick="checkSel(this)">YouTube</div>
+        <div class="check-item" data-val="None" onclick="checkSel(this)">None</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Online booking system सीखने में willing?</label>
+      <div class="radio-group" id="h_bookwilling">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_bookwilling')">हाँ</div>
+        <div class="radio-item" data-val="Training के साथ" onclick="radioSel(this,'h_bookwilling')">Training के साथ</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_bookwilling')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Referred patients को priority slot देने में OK?</label>
+      <div class="radio-group" id="h_priorityslot">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_priorityslot')">हाँ</div>
+        <div class="radio-item" data-val="Discuss करना है" onclick="radioSel(this,'h_priorityslot')">Discuss करना है</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_priorityslot')">नहीं</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Monthly summary report share करेंगे?</label>
+      <div class="radio-group" id="h_report">
+        <div class="radio-item" data-val="हाँ" onclick="radioSel(this,'h_report')">हाँ</div>
+        <div class="radio-item" data-val="Quarterly ठीक है" onclick="radioSel(this,'h_report')">Quarterly ठीक</div>
+        <div class="radio-item" data-val="नहीं" onclick="radioSel(this,'h_report')">नहीं</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECTION I ======= -->
+<div class="section-card" id="sec8">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div>
+      <div class="section-title">Section I — Expectations & Declaration</div>
+      <div class="section-subtitle">Final details + Sign off</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field">
+      <label class="field-label">Empanelment से मुख्य अपेक्षा?</label>
+      <div class="check-group" id="i_expect">
+        <div class="check-item" data-val="ज़्यादा patients" onclick="checkSel(this)">ज़्यादा patients</div>
+        <div class="check-item" data-val="Brand association" onclick="checkSel(this)">Brand</div>
+        <div class="check-item" data-val="Digital presence" onclick="checkSel(this)">Digital</div>
+        <div class="check-item" data-val="Income support" onclick="checkSel(this)">Income</div>
+        <div class="check-item" data-val="Community service" onclick="checkSel(this)">Community</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">किस type की cases refer नहीं चाहते?</label>
+      <textarea id="i_notrefer" placeholder="only emergency, no cosmetic..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Empanelment में कोई शर्त?</label>
+      <textarea id="i_condition" placeholder="कोई शर्त हो तो लिखें..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Platform को और बेहतर कैसे देखना चाहते हैं?</label>
+      <textarea id="i_suggestion" placeholder="Suggestions..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">कोई अतिरिक्त जानकारी</label>
+      <textarea id="i_extra" placeholder="कुछ और share करना हो..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Executive Notes (Internal only)</label>
+      <textarea id="i_excnotes" placeholder="Visit observations, dentist attitude, infrastructure condition..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Empanelment Recommendation <span class="req">*</span></label>
+      <div class="radio-group" id="i_recommend">
+        <div class="radio-item" data-val="✅ Strongly Recommend" onclick="radioSel(this,'i_recommend')">✅ Strongly</div>
+        <div class="radio-item" data-val="👍 Recommend" onclick="radioSel(this,'i_recommend')">👍 Recommend</div>
+        <div class="radio-item" data-val="⏳ Needs Review" onclick="radioSel(this,'i_recommend')">⏳ Needs Review</div>
+        <div class="radio-item" data-val="❌ Not Recommended" onclick="radioSel(this,'i_recommend')">❌ Not Rec.</div>
+      </div>
+    </div>
+
+    <div class="declaration-box">
+      <div style="font-size:13px;color:var(--teal-dark);font-weight:600;margin-bottom:8px;font-family:var(--font);line-height:1.6;">घोषणा / Declaration</div>
+      <div style="font-size:12px;color:var(--text-mid);line-height:1.7;font-family:var(--font);">मैं प्रमाणित करता/करती हूँ कि उपरोक्त जानकारी पूर्णतः सत्य है।</div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;">
+      <div style="flex:1;">
+        <label class="field-label">डेंटिस्ट का नाम <span class="req">*</span></label>
+        <input type="text" id="i_signname" placeholder="Dr. ..." />
+      </div>
+      <div style="flex:1;">
+        <label class="field-label">दिनांक</label>
+        <input type="date" id="i_date" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <button class="btn btn-ghost btn-sm" id="btnPrev" onclick="navigate(-1)" style="display:none">← पीछे</button>
+  <div style="flex:1;"></div>
+  <span class="step-counter" id="stepCounter">1 / 9</span>
+  <div style="flex:1;"></div>
+  <button class="btn btn-teal" id="btnNext" onclick="navigate(1)">आगे →</button>
+  <button class="btn btn-accent" id="btnSubmit" onclick="showSubmit()" style="display:none">🎯 Submit</button>
+</div>
+
+<!-- SUBMIT OVERLAY -->
+<div class="submit-overlay" id="submitOverlay">
+  <div class="submit-modal">
+    <div id="modalDefault">
+      <span class="big-icon">🎯</span>
+      <h2>Submit करें</h2>
+      <p>Google Sheets में भेजें या JSON backup download करें।</p>
+      <button class="btn btn-teal btn-full btn-lg" onclick="submitToSheets()" style="margin-bottom:10px;">📊 Google Sheets में Submit</button>
+      <button class="btn btn-outline btn-full" onclick="downloadJSON()" style="margin-bottom:10px;">📥 JSON Download (backup)</button>
+      <button class="btn btn-ghost btn-full btn-sm" onclick="document.getElementById('submitOverlay').classList.remove('show')">← वापस जाएँ</button>
+    </div>
+    <div id="modalSending" style="display:none;">
+      <span class="big-icon spinning">⏳</span>
+      <h2>भेजा जा रहा है...</h2>
+      <p>Google Sheets से connect हो रहा है</p>
+    </div>
+    <div id="modalSuccess" style="display:none;">
+      <span class="big-icon">✅</span>
+      <h2 style="color:var(--success);">Saved!</h2>
+      <p id="successMsg" style="margin-bottom:16px;text-align:left;line-height:1.7;font-size:12px;"></p>
+      <button class="btn btn-teal btn-full" onclick="resetForm()" style="margin-bottom:8px;">नया Form भरें</button>
+      <button class="btn btn-outline btn-full" onclick="downloadJSON()">📥 JSON भी Download करें</button>
+    </div>
+    <div id="modalError" style="display:none;">
+      <span class="big-icon">❌</span>
+      <h2 style="color:var(--danger);">Error आया</h2>
+      <p id="errorMsg" style="margin-bottom:14px;color:var(--danger);font-size:12px;"></p>
+      <button class="btn btn-outline btn-full" onclick="downloadJSON()" style="margin-bottom:8px;">📥 JSON Download (offline backup)</button>
+      <button class="btn btn-ghost btn-full btn-sm" onclick="showModalState('default')">← Try Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS FAB -->
+<button class="settings-fab" onclick="toggleSettings()" title="Settings">⚙️</button>
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-panel-title">⚙️ Google Sheets Setup</div>
+  <div class="settings-panel-sub">
+    <strong>पहली बार setup:</strong><br>
+    1️⃣ <a href="https://script.google.com" target="_blank" style="color:var(--teal);">script.google.com</a> खोलें<br>
+    2️⃣ New Project → <code>oraly_apps_script.gs</code> का code paste करें<br>
+    3️⃣ Sheet ID भरें → Deploy → Web App<br>
+    4️⃣ नीचे URL paste करें → Save<br><br>
+    ✅ एक बार URL save होने पर सभी devices पर काम करेगा।
+  </div>
+  <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/..." style="font-size:12px;padding:9px;border:2px solid var(--border);border-radius:8px;width:100%;margin-bottom:8px;font-family:var(--font);" />
+  <button class="btn btn-teal btn-full btn-sm" onclick="saveScriptUrl()">💾 Save URL</button>
+  <div id="urlStatus"></div>
+</div>
+
+<script>
+  // ═══════════════════════════════════════════
+  // STATE
+  // ═══════════════════════════════════════════
+  let currentSection = 0;
+  let gpsData = null;
+  let photos = [];
+  let autoSaveTimer = null;
+  const SECTIONS = 9;
+  const DRAFT_KEY = 'oraly_draft_v2';
+  const URL_KEY = 'oraly_script_url';
+
+  const treatments = [
+    'Consultation Fee','Scaling / Cleaning','Simple Extraction','Surgical Extraction',
+    'Root Canal — Single canal','Root Canal — Multi canal','Tooth Filling (Composite)',
+    'Crown (Metal/Ceramic/Zirconia)','Complete Denture (per jaw)','Partial Denture',
+    'Braces (Orthodontic)','Teeth Whitening','Implant','X-Ray (per film)','OPG'
+  ];
+  const months = ['April','May','June','July','August','September','October','November','December','January','February','March'];
+  const hours = ['8–9 AM','9–10 AM','10–11 AM','11–12 PM','12–1 PM','1–2 PM','2–3 PM','3–4 PM','4–5 PM','5–6 PM','6–7 PM','7–8 PM'];
+
+  // ═══════════════════════════════════════════
+  // INIT: BUILD DYNAMIC SECTIONS
+  // ═══════════════════════════════════════════
+  function buildDynamicSections() {
+    // Fee table
+    const feeDiv = document.getElementById('feeTable');
+    treatments.forEach(t => {
+      const id = 'fee_' + t.replace(/[^a-z0-9]/gi,'_');
+      feeDiv.innerHTML += `<div class="fee-row">
+        <div class="fee-name">${t}</div>
+        <div class="fee-inputs">
+          <input type="number" id="${id}_min" placeholder="Min ₹" min="0" />
+          <span class="fee-sep">—</span>
+          <input type="number" id="${id}_max" placeholder="Max ₹" min="0" />
+        </div>
+      </div>`;
+    });
+
+    // Month grid
+    const mgDiv = document.getElementById('monthGrid');
+    months.forEach(m => {
+      const id = 'month_' + m;
+      mgDiv.innerHTML += `<div class="month-cell">
+        <div class="month-name">${m}</div>
+        <input type="number" id="${id}_avg" placeholder="Avg/day" />
+        <div class="radio-group" id="${id}_type" style="gap:4px;">
+          <div class="radio-item" data-val="Peak" onclick="radioSel(this,'${id}_type')" style="padding:4px 7px;font-size:10px;border-radius:6px;">Peak</div>
+          <div class="radio-item" data-val="Normal" onclick="radioSel(this,'${id}_type')" style="padding:4px 7px;font-size:10px;border-radius:6px;">Normal</div>
+          <div class="radio-item" data-val="Low" onclick="radioSel(this,'${id}_type')" style="padding:4px 7px;font-size:10px;border-radius:6px;">Low</div>
+        </div>
+      </div>`;
+    });
+
+    // Hour grid
+    const hgDiv = document.getElementById('hourGrid');
+    hours.forEach(h => {
+      const id = 'hour_' + h.replace(/[^a-z0-9]/gi,'_');
+      hgDiv.innerHTML += `<div class="hour-cell">
+        <div class="hour-label">${h}</div>
+        <div class="radio-group" id="${id}" style="gap:4px;">
+          <div class="radio-item" data-val="High" onclick="radioSel(this,'${id}')" style="padding:5px 8px;font-size:11px;border-radius:6px;">High</div>
+          <div class="radio-item" data-val="Mid" onclick="radioSel(this,'${id}')" style="padding:5px 8px;font-size:11px;border-radius:6px;">Mid</div>
+          <div class="radio-item" data-val="Low" onclick="radioSel(this,'${id}')" style="padding:5px 8px;font-size:11px;border-radius:6px;">Low</div>
+          <div class="radio-item" data-val="Nil" onclick="radioSel(this,'${id}')" style="padding:5px 8px;font-size:11px;border-radius:6px;">Nil</div>
+        </div>
+      </div>`;
+    });
+
+    document.getElementById('i_date').valueAsDate = new Date();
+  }
+
+  // ═══════════════════════════════════════════
+  // GPS
+  // ═══════════════════════════════════════════
+  function captureGPS() {
+    const status = document.getElementById('gpsStatus');
+    const display = document.getElementById('gpsDisplay');
+    setGpsStatus('loading', '⏳ Location capture हो रही है...');
+    if (!navigator.geolocation) {
+      setGpsStatus('error', '❌ Browser location support नहीं करता');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        gpsData = {
+          lat: pos.coords.latitude.toFixed(6),
+          lng: pos.coords.longitude.toFixed(6),
+          accuracy: Math.round(pos.coords.accuracy),
+          timestamp: new Date().toISOString()
+        };
+        setGpsStatus('success', `✅ Location Tagged! Accuracy: ±${gpsData.accuracy}m`);
+        display.style.display = 'block';
+        display.innerHTML = `📍 ${gpsData.lat}, ${gpsData.lng} &nbsp;|&nbsp; <a href="https://maps.google.com/?q=${gpsData.lat},${gpsData.lng}" target="_blank" style="color:var(--teal);">Map देखें ↗</a>`;
+        document.getElementById('gpsBox').classList.remove('required-missing');
+        scheduleDraftSave();
+      },
+      err => {
+        const msgs = { 1:'Permission denied — Browser settings में Location allow करें।', 2:'Position unavailable — बाहर जाकर try करें।', 3:'Timeout — दोबारा try करें।' };
+        setGpsStatus('error', '❌ ' + (msgs[err.code] || err.message));
+      },
+      { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
+    );
+  }
+
+  function setGpsStatus(type, msg) {
+    const el = document.getElementById('gpsStatus');
+    el.className = 'gps-status ' + type;
+    el.textContent = msg;
+  }
+
+  // ═══════════════════════════════════════════
+  // PHOTOS
+  // ═══════════════════════════════════════════
+  function handlePhotos(input) {
+    Array.from(input.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        photos.push({ name: file.name, data: e.target.result });
+        renderPhotos();
+        scheduleDraftSave();
+      };
+      reader.readAsDataURL(file);
+    });
+    input.value = '';
+  }
+
+  function renderPhotos() {
+    const grid = document.getElementById('photoGrid');
+    grid.innerHTML = '';
+    photos.forEach((p, i) => {
+      grid.innerHTML += `<div class="photo-thumb"><img src="${p.data}" alt="clinic" loading="lazy" /><button class="photo-remove" onclick="removePhoto(${i})">✕</button></div>`;
+    });
+    grid.innerHTML += `<div class="photo-add" onclick="document.getElementById('photoInput').click()"><span class="plus">+</span><span>Add</span></div>`;
+    const count = photos.length;
+    document.getElementById('photoCount').textContent = `${count} photo${count !== 1 ? 's' : ''} added`;
+    if (count > 0) document.getElementById('photoBox').classList.remove('required-missing');
+  }
+
+  function removePhoto(i) { photos.splice(i, 1); renderPhotos(); }
+
+  // ═══════════════════════════════════════════
+  // INTERACTIVE ELEMENTS
+  // ═══════════════════════════════════════════
+  function radioSel(el, groupId) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.querySelectorAll('.radio-item').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+    scheduleDraftSave();
+  }
+
+  function checkSel(el) {
+    el.classList.toggle('selected');
+    scheduleDraftSave();
+  }
+
+  function ratingSel(el, groupId) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    scheduleDraftSave();
+  }
+
+  // ═══════════════════════════════════════════
+  // NAVIGATION
+  // ═══════════════════════════════════════════
+  function goTo(idx) {
+    document.querySelectorAll('.section-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    currentSection = idx;
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Scroll tab into view
+    const activeTab = document.querySelectorAll('.tab')[idx];
+    if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  function navigate(dir) {
+    const next = currentSection + dir;
+    if (next >= 0 && next < SECTIONS) goTo(next);
+  }
+
+  function updateUI() {
+    const pct = Math.round(((currentSection + 1) / SECTIONS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `Section ${currentSection + 1} of ${SECTIONS}`;
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('stepCounter').textContent = `${currentSection + 1} / ${SECTIONS}`;
+    document.getElementById('btnPrev').style.display = currentSection > 0 ? 'inline-flex' : 'none';
+    document.getElementById('btnNext').style.display = currentSection < SECTIONS - 1 ? 'inline-flex' : 'none';
+    document.getElementById('btnSubmit').style.display = currentSection === SECTIONS - 1 ? 'inline-flex' : 'none';
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      if (i < currentSection) t.classList.add('completed');
+      else t.classList.remove('completed');
+    });
+  }
+
+  // Touch swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 60) {
+      if (dx < 0) navigate(1);
+      else navigate(-1);
+    }
+  }, { passive: true });
+
+  // ═══════════════════════════════════════════
+  // DATA COLLECTION
+  // ═══════════════════════════════════════════
+  function collectData(includePhotoData = true) {
+    const get = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+    const getRadio = gid => { const el = document.querySelector(`#${gid} .radio-item.selected`); return el ? el.dataset.val : ''; };
+    const getChecks = gid => Array.from(document.querySelectorAll(`#${gid} .check-item.selected`)).map(e => e.dataset.val);
+    const getRating = gid => { const el = document.querySelector(`#${gid} .rating-btn.selected`); return el ? el.textContent.trim() : ''; };
+
+    const fees = {};
+    treatments.forEach(t => {
+      const id = 'fee_' + t.replace(/[^a-z0-9]/gi,'_');
+      fees[t] = { min: get(id+'_min'), max: get(id+'_max') };
+    });
+    const monthly = {};
+    months.forEach(m => { monthly[m] = { avg: get('month_'+m+'_avg'), type: getRadio('month_'+m+'_type') }; });
+    const hourly = {};
+    hours.forEach(h => { const id = 'hour_' + h.replace(/[^a-z0-9]/gi,'_'); hourly[h] = getRadio(id); });
+
+    return {
+      meta: {
+        executive: document.getElementById('execName').value,
+        form_version: 'Oraly-v4.0',
+        submitted_at: new Date().toISOString(),
+        gps: gpsData,
+        photos_count: photos.length,
+        photos: includePhotoData
+          ? photos.map(p => ({ name: p.name, data: p.data }))
+          : photos.map(p => ({ name: p.name, data: '[stripped for Sheets]' })),
+        device: navigator.userAgent
+      },
+      sectionA: { name: get('a_name'), qualification: getRadio('a_qual'), mds_spec: get('a_mds_spec'), clinic_name: get('a_clinic'), address: get('a_address'), mobile: get('a_mobile'), whatsapp: get('a_whatsapp'), email: get('a_email'), gmaps: get('a_gmaps'), reg_no: get('a_regno'), experience_years: get('a_exp') },
+      sectionB: { ownership: getRadio('b_ownership'), chairs: getRadio('b_chairs'), waiting: getRadio('b_waiting'), xray: getChecks('b_xray'), sterilization: getChecks('b_steril'), ac: getRadio('b_ac'), parking: getRadio('b_parking'), access: getChecks('b_access'), staff: getChecks('b_staff'), payment: getChecks('b_payment'), appointment: getRadio('b_appt') },
+      sectionC: { fees, emi: getRadio('c_emi'), insurance: getRadio('c_insurance'), packages: get('c_packages') },
+      sectionD: { cost_perception: getRating('d_costperception'), cost_objection_on: getChecks('d_costobj'), cost_action: getChecks('d_costobjaction'), patient_budget: get('d_budget'), discount_pct: getRating('d_discpct'), gives_discount: getRadio('d_discount'), discount_basis: getChecks('d_discbasis'), referral_discount: getRadio('d_refdisc') },
+      sectionE: { monthly, low_season: getChecks('e_lowseasn'), low_avg: get('e_lowavg'), peak_avg: get('e_peakavg'), weekend: getRadio('e_weekend'), hourly, busiest_time: getRadio('e_busytime'), lunch_close: getRadio('e_lunchclose') },
+      sectionF: { dropout_rate: getRating('f_dropout'), dropout_treatment: getChecks('f_droptreat'), dropout_reason: getChecks('f_dropreason'), self_med: getRating('f_selfmed'), patient_stage: getRadio('f_stage'), second_opinion: getRadio('f_opinion'), word_of_mouth: getRadio('f_referral'), google_rating: getRadio('f_rating'), biggest_challenge: get('f_challenge') },
+      sectionG: { competitor_count: getRadio('g_competitors'), competitor_dist: getRadio('g_compdist'), usp: getChecks('g_usp'), patient_type: getRadio('g_pattype'), area_awareness: getRadio('g_awareness'), big_problem: get('g_bigproblem'), govt_camp: get('g_govtcamp') },
+      sectionH: { smartphone: getRadio('h_smartphone'), wa_photos: getRadio('h_waphotos'), digital_rec: getRadio('h_digirec'), social: getChecks('h_social'), booking_willing: getRadio('h_bookwilling'), priority_slot: getRadio('h_priorityslot'), monthly_report: getRadio('h_report') },
+      sectionI: { expectations: getChecks('i_expect'), no_refer: get('i_notrefer'), conditions: get('i_condition'), suggestion: get('i_suggestion'), extra: get('i_extra'), exec_notes: get('i_excnotes'), recommendation: getRadio('i_recommend'), signatory_name: get('i_signname'), date: get('i_date') }
+    };
+  }
+
+  // ═══════════════════════════════════════════
+  // VALIDATION
+  // ═══════════════════════════════════════════
+  function validateForm(data) {
+    const errors = [];
+    if (!data.meta.executive.trim())          errors.push({ section: 0, field: 'execName', msg: '👤 Executive का नाम भरें' });
+    if (!data.sectionA.name.trim())           errors.push({ section: 0, field: 'a_name',   msg: '🦷 Dentist का नाम ज़रूरी है' });
+    if (!data.sectionA.clinic_name.trim())    errors.push({ section: 0, field: 'a_clinic', msg: '🏥 Clinic का नाम ज़रूरी है' });
+    if (!data.sectionA.mobile.trim())         errors.push({ section: 0, field: 'a_mobile', msg: '📱 Mobile Number ज़रूरी है' });
+    if (!data.sectionA.address.trim())        errors.push({ section: 0, field: 'a_address',msg: '📍 पूरा पता भरें' });
+    if (!data.sectionA.qualification)         errors.push({ section: 0, field: 'a_qual',   msg: '🎓 Qualification select करें' });
+    if (!data.meta.gps)                       errors.push({ section: 0, field: 'gpsBox',   msg: '📡 GPS Location capture करें' });
+    if (data.meta.photos_count < 1)           errors.push({ section: 0, field: 'photoBox', msg: '📷 कम से कम 1 clinic photo ज़रूरी है' });
+    if (!data.sectionB.chairs)                errors.push({ section: 1, field: 'b_chairs', msg: '🪑 Dental Chairs की संख्या select करें' });
+    if (!data.sectionI.recommendation)        errors.push({ section: 8, field: 'i_recommend', msg: '✅ Recommendation ज़रूरी है' });
+    if (!data.sectionI.signatory_name.trim()) errors.push({ section: 8, field: 'i_signname', msg: '✍️ Dentist का नाम (Declaration) भरें' });
+    return errors;
+  }
+
+  function highlightErrors(errors) {
+    // Clear previous
+    document.querySelectorAll('.error').forEach(e => e.classList.remove('error'));
+    document.querySelectorAll('.required-missing').forEach(e => e.classList.remove('required-missing'));
+    document.querySelectorAll('.tab.has-errors').forEach(t => t.classList.remove('has-errors'));
+
+    errors.forEach(({ section, field }) => {
+      const el = document.getElementById(field);
+      if (el) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+          el.classList.add('error');
+        } else {
+          el.classList.add('required-missing');
+        }
+      }
+      const tab = document.querySelectorAll('.tab')[section];
+      if (tab && !tab.classList.contains('active')) tab.classList.add('has-errors');
+    });
+
+    // Show inline summary
+    const summary = document.getElementById('validationSummary');
+    const list = document.getElementById('validationList');
+    list.innerHTML = errors.map(e => `<li onclick="goTo(${e.section})">${e.msg}</li>`).join('');
+    summary.classList.add('show');
+    summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearValidation() {
+    document.querySelectorAll('.error').forEach(e => e.classList.remove('error'));
+    document.querySelectorAll('.required-missing').forEach(e => e.classList.remove('required-missing'));
+    document.querySelectorAll('.tab.has-errors').forEach(t => t.classList.remove('has-errors'));
+    document.getElementById('validationSummary').classList.remove('show');
+  }
+
+  // Clear error on input
+  document.addEventListener('input', e => {
+    if (e.target.classList.contains('error')) e.target.classList.remove('error');
+    scheduleDraftSave();
+  });
+
+  // ═══════════════════════════════════════════
+  // DRAFT AUTO-SAVE (localStorage, text fields only — no photos)
+  // ═══════════════════════════════════════════
+  function scheduleDraftSave() {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(saveDraft, 1500);
+  }
+
+  function saveDraft() {
+    try {
+      const data = collectData(false); // no photo base64 in draft (too large)
+      data._gpsData = gpsData;
+      data._photoNames = photos.map(p => p.name);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      showToast('💾 Draft saved');
+    } catch(e) { /* storage full or unavailable */ }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('autosaveToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function checkForDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      // Only show banner if there's meaningful data
+      if (d.sectionA && (d.sectionA.name || d.sectionA.clinic_name || d.meta.executive)) {
+        document.getElementById('draftBanner').style.display = 'flex';
+      }
+    } catch(e) {}
+  }
+
+  function restoreDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      // Restore text fields
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.value = val; };
+      if (d.meta) setVal('execName', d.meta.executive);
+      if (d._gpsData) {
+        gpsData = d._gpsData;
+        setGpsStatus('success', `✅ Location Restored — ±${gpsData.accuracy}m`);
+        const disp = document.getElementById('gpsDisplay');
+        disp.style.display = 'block';
+        disp.innerHTML = `📍 ${gpsData.lat}, ${gpsData.lng}`;
+      }
+      if (d.sectionA) {
+        setVal('a_name', d.sectionA.name); setVal('a_mds_spec', d.sectionA.mds_spec);
+        setVal('a_clinic', d.sectionA.clinic_name); setVal('a_address', d.sectionA.address);
+        setVal('a_mobile', d.sectionA.mobile); setVal('a_whatsapp', d.sectionA.whatsapp);
+        setVal('a_email', d.sectionA.email); setVal('a_gmaps', d.sectionA.gmaps);
+        setVal('a_regno', d.sectionA.reg_no); setVal('a_exp', d.sectionA.experience_years);
+        if (d.sectionA.qualification) { const el = document.querySelector(`#a_qual [data-val="${d.sectionA.qualification}"]`); if (el) el.classList.add('selected'); }
+      }
+      // Restore more sections similarly (D, E, F, G, H, I text fields)
+      const textMap = {
+        'd_budget':'sectionD.patient_budget', 'f_challenge':'sectionF.biggest_challenge',
+        'g_bigproblem':'sectionG.big_problem', 'g_govtcamp':'sectionG.govt_camp',
+        'c_packages':'sectionC.packages', 'i_notrefer':'sectionI.no_refer',
+        'i_condition':'sectionI.conditions', 'i_suggestion':'sectionI.suggestion',
+        'i_extra':'sectionI.extra', 'i_excnotes':'sectionI.exec_notes',
+        'i_signname':'sectionI.signatory_name', 'i_date':'sectionI.date'
+      };
+      Object.entries(textMap).forEach(([id, path]) => {
+        const [sec, key] = path.split('.');
+        if (d[sec] && d[sec][key]) setVal(id, d[sec][key]);
+      });
+
+      document.getElementById('draftBanner').style.display = 'none';
+      showToast('✅ Draft restored!');
+    } catch(e) { console.error('Restore failed', e); }
+  }
+
+  function discardDraft() {
+    localStorage.removeItem(DRAFT_KEY);
+    document.getElementById('draftBanner').style.display = 'none';
+  }
+
+  // ═══════════════════════════════════════════
+  // SUBMIT
+  // ═══════════════════════════════════════════
+  let SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbPdYmF7nr_RBOB5_JmoyHh0jG-8IFenC0lLWODR9roLoruNKoz-j26vhm6LCthvRU/exec';
+  localStorage.setItem(URL_KEY, SCRIPT_URL);
+
+  function showSubmit() {
+    clearValidation();
+    showModalState('default');
+    document.getElementById('submitOverlay').classList.add('show');
+  }
+
+  function showModalState(state) {
+    ['default','sending','success','error'].forEach(s => {
+      document.getElementById('modal' + s.charAt(0).toUpperCase() + s.slice(1)).style.display = s === state ? 'block' : 'none';
+    });
+  }
+
+  async function submitToSheets() {
+    if (!SCRIPT_URL || !SCRIPT_URL.includes('script.google.com')) {
+      document.getElementById('submitOverlay').classList.remove('show');
+      toggleSettings();
+      showToast('⚙️ पहले Script URL save करें');
+      return;
+    }
+
+    const fullData = collectData(true);
+    const sheetsData = collectData(false);
+
+    const errors = validateForm(fullData);
+    if (errors.length > 0) {
+      document.getElementById('submitOverlay').classList.remove('show');
+      highlightErrors(errors);
+      goTo(errors[0].section);
+      return;
+    }
+
+    showModalState('sending');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sheetsData),
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+
+      document.getElementById('successMsg').innerHTML =
+        `✅ <strong>"${fullData.sectionA.clinic_name}"</strong> का data Google Sheets में save हो गया।<br><br>` +
+        `📥 JSON backup भी download हो रही है — यह आपके पास record के लिए है।<br><br>` +
+        `👤 Submitted by: ${fullData.meta.executive}`;
+      showModalState('success');
+      triggerDownload(fullData);
+      localStorage.removeItem(DRAFT_KEY);
+
+    } catch (err) {
+      clearTimeout(timeout);
+      const msg = err.name === 'AbortError'
+        ? 'Timeout (15s) — Internet slow है। JSON backup download हो रही है।'
+        : `Network error: ${err.message}`;
+      document.getElementById('errorMsg').textContent = msg;
+      showModalState('error');
+      triggerDownload(fullData);
+    }
+  }
+
+  function triggerDownload(data) {
+    const clinicName = (data.sectionA.clinic_name || 'clinic').replace(/[^a-z0-9]/gi,'_');
+    const execName = (data.meta.executive || 'exec').replace(/[^a-z0-9]/gi,'_');
+    const dateStr = new Date().toISOString().split('T')[0];
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `oraly_${clinicName}_${execName}_${dateStr}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadJSON() {
+    const data = collectData(true);
+    triggerDownload(data);
+    document.getElementById('submitOverlay').classList.remove('show');
+  }
+
+  function resetForm() {
+    document.getElementById('submitOverlay').classList.remove('show');
+    localStorage.removeItem(DRAFT_KEY);
+    window.location.reload();
+  }
+
+  // ═══════════════════════════════════════════
+  // SETTINGS
+  // ═══════════════════════════════════════════
+  function toggleSettings() {
+    const p = document.getElementById('settingsPanel');
+    p.classList.toggle('open');
+    document.getElementById('scriptUrl').value = SCRIPT_URL;
+    updateUrlStatus();
+  }
+
+  function saveScriptUrl() {
+    const val = document.getElementById('scriptUrl').value.trim();
+    SCRIPT_URL = val;
+    if (val) localStorage.setItem(URL_KEY, val);
+    else localStorage.removeItem(URL_KEY);
+    updateUrlStatus();
+    showToast(val ? '✅ URL saved!' : '🗑️ URL cleared');
+  }
+
+  function updateUrlStatus() {
+    const el = document.getElementById('urlStatus');
+    if (SCRIPT_URL && SCRIPT_URL.includes('script.google.com')) {
+      el.innerHTML = '✅ URL saved — Form ready to submit.';
+      el.style.color = 'var(--success)';
+    } else if (SCRIPT_URL) {
+      el.innerHTML = '⚠️ URL format सही नहीं — script.google.com URL चाहिए।';
+      el.style.color = 'var(--accent)';
+    } else {
+      el.innerHTML = '⬆️ Apps Script URL यहाँ paste करें।';
+      el.style.color = 'var(--text-light)';
+    }
+  }
+
+  // Close settings panel when clicking outside
+  document.addEventListener('click', e => {
+    const panel = document.getElementById('settingsPanel');
+    const fab = document.querySelector('.settings-fab');
+    if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) {
+      panel.classList.remove('open');
+    }
+  });
+
+  // ═══════════════════════════════════════════
+  // BOOT
+  // ═══════════════════════════════════════════
+  buildDynamicSections();
+  updateUI();
+  checkForDraft();
+  if (SCRIPT_URL) {
+    document.getElementById('scriptUrl').value = SCRIPT_URL;
+    updateUrlStatus();
+  }
+
+  // Service worker not needed for standalone HTML app
+</script>
+</body>
+</html>
